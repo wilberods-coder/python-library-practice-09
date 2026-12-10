@@ -8,19 +8,19 @@ FILE_NAME = os.path.join(os.path.dirname(__file__), "books.txt")
 
 
 def load_books():
+    # exists() проверяет, есть ли файл каталога.
+    if not os.path.exists(FILE_NAME):
+        return []
+
     books = []
-    try:
-        with open(FILE_NAME, "r", encoding="utf-8") as file:
-            for line in file:
-                # В файле одна строка на книгу, поля разделены знаком |.
-                book_id, title, author, year, total, issued = line.rstrip("\n").split("|")
-                books.append({
-                    "id": int(book_id), "title": title, "author": author,
-                    "year": int(year), "total": int(total), "issued": int(issued)
-                })
-    except FileNotFoundError:
-        # При первом запуске каталог пустой.
-        pass
+    with open(FILE_NAME, "r", encoding="utf-8") as file:
+        for line in file:
+            # В файле одна строка на книгу, поля разделены знаком |.
+            book_id, title, author, year, total, issued = line.rstrip("\n").split("|")
+            books.append({
+                "id": int(book_id), "title": title, "author": author,
+                "year": int(year), "total": int(total), "issued": int(issued)
+            })
     return books
 
 
@@ -36,12 +36,12 @@ def save_books(books):
 
 def read_number(prompt, minimum):
     while True:
-        try:
-            number = int(input(prompt))
+        text = input(prompt).strip()  # strip() убирает пробелы по краям.
+        # isdecimal() проверяет, что введены только цифры.
+        if text.isdecimal():
+            number = int(text)
             if number >= minimum:
                 return number
-        except ValueError:
-            pass
         print(f"Введите целое число от {minimum}.")
 
 
